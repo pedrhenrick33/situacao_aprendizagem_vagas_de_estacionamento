@@ -30,7 +30,7 @@ class Login(tb.Window):
         self.geometry(f"{largura_janela}x{altura_janela}+{posicao_x}+{posicao_y}")
 
         # Imagem
-        imagem = Image.open("imagens/fundo.png")
+        imagem = Image.open("imagens/logo.png")
         imagem = imagem.resize((400, 200), Image.Resampling.LANCZOS)
 
         self.icone_estacionamento = ImageTk.PhotoImage(imagem)
@@ -64,13 +64,13 @@ class Login(tb.Window):
         # Campo usuário
         tb.Label(self, text="Usuário").pack(anchor=W, padx=50)
 
-        self.entry_login = tb.Entry(self, bootstyle="danger")
+        self.entry_login = tb.Entry(self, bootstyle="#E31B23")
         self.entry_login.pack(fill=X, padx=50, pady=(2, 12))
 
         # Campo senha
         tb.Label(self, text="Senha").pack(anchor=W, padx=50)
 
-        self.entry_senha = tb.Entry(self, show="*")
+        self.entry_senha = tb.Entry(self, bootstyle="#FFFFFF")
         self.entry_senha.pack(fill=X, padx=50, pady=(2, 20))
 
         self.entry_senha.bind(
