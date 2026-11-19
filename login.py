@@ -2,11 +2,11 @@
 import ttkbootstrap as tb
 from ttkbootstrap.constants import *
 from tkinter import messagebox
-from conexao import conexaoDB
+from conexao import ConexaoDB
 from home import Home
 from PIL import Image, ImageTk
 
-db = conexaoDB(password="root")
+db = ConexaoDB(password="root")
 
 
 class Login(tb.Window):
