@@ -1,7 +1,6 @@
 import mysql.connector
-from tkinter import messagebox
 
-class conexaoDB:
+class ConexaoDB:
     def __init__(self, host="localhost", user="root", password="root",
                  database="estacionamento", port=3306):
         self.host = host
@@ -19,6 +18,7 @@ class conexaoDB:
                 database=self.database,
                 port=self.port
             )
+
         except mysql.connector.Error as erro:
             print("Erro na conexão:", erro)
             return None
