@@ -69,8 +69,9 @@ class Login(tb.Window):
 
         # Campo senha
         tb.Label(self, text="Senha").pack(anchor=W, padx=50)
-
+        
         self.entry_senha = tb.Entry(self, bootstyle="#FFFFFF")
+        self.entry_senha = tb.Entry(self, show="*")
         self.entry_senha.pack(fill=X, padx=50, pady=(2, 20))
 
         self.entry_senha.bind(
