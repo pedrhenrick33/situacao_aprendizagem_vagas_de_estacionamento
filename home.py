@@ -1,10 +1,9 @@
-
 import ttkbootstrap as tb
 from ttkbootstrap.constants import *
 from tkinter import messagebox
 from PIL import Image, ImageTk
 import os
-
+from class_vagas import TelaVagas
 from class_cliente import TelaCliente
 from class_veiculo import TelaVeiculo
 from class_saida import TelaSaida
@@ -48,6 +47,7 @@ class Home(tb.Toplevel):
         self.botao(menu, "Registrar cliente", self.mostrar_clientes)
         self.botao(menu, "Registrar veículo / entrada", self.mostrar_veiculos)
         self.botao(menu, "Registrar saída", self.mostrar_saidas)
+        self.botao(menu, "Mapa de Vagas", self.mostrar_vagas)
 
         tb.Label(
             menu,
@@ -176,6 +176,16 @@ class Home(tb.Toplevel):
         self.limpar()
 
         TelaSaida(self.conteudo).pack(
+            fill=BOTH,
+            expand=True,
+            padx=25,
+            pady=25
+        )
+
+    def mostrar_vagas(self):
+        self.limpar()
+
+        TelaVagas(self.conteudo).pack(
             fill=BOTH,
             expand=True,
             padx=25,
