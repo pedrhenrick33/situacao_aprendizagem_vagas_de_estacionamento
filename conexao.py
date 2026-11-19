@@ -1,6 +1,6 @@
 import mysql.connector
 
-class ConexaoDB:
+class conexaoDB:
     def __init__(self, host="localhost", user="root", password="root",
                  database="estacionamento", port=3306):
         self.host = host

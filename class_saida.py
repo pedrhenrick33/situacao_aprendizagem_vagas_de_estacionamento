@@ -1,9 +1,9 @@
 import ttkbootstrap as tb
 from ttkbootstrap.constants import *
 from tkinter import messagebox
-from conexao import ConexaoDB
+from conexao import conexaoDB
 
-db = ConexaoDB()
+db = conexaoDB()
 VALOR_HORA = 8.00  # Altere para o valor cobrado por hora no estacionamento.
 
 class TelaSaida(tb.Frame):

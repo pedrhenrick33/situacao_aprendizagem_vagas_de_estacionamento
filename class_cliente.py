@@ -1,9 +1,9 @@
 import ttkbootstrap as tb
 from ttkbootstrap.constants import *
 from tkinter import messagebox
-from conexao import ConexaoDB
+from conexao import conexaoDB
 
-db = ConexaoDB()
+db = conexaoDB()
 
 class TelaCliente(tb.Frame):
     def __init__(self, master):
