@@ -1,4 +1,4 @@
-from login import Login
+from login import Login 
 
 if __name__ == "__main__":
     Login().mainloop()
