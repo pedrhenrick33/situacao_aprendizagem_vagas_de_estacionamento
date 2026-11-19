@@ -11,7 +11,7 @@ db = conexaoDB(password="root")
 
 class Login(tb.Window):
     def __init__(self):
-        super().__init__(themename="cyborg")
+        super().__init__(themename="united-dark")
 
         self.title("Login")
         self.geometry("500x580")
