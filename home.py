@@ -1,16 +1,22 @@
+
 import ttkbootstrap as tb
 from ttkbootstrap.constants import *
-from tkinter import messagebox
+import tkinter as tk
 from PIL import Image, ImageTk
 import os
+
 from class_vagas import TelaVagas
 from class_cliente import TelaCliente
 from class_veiculo import TelaVeiculo
 from class_saida import TelaSaida
 
+
 FONTE = "Segoe UI"
 LARGURA = 1200
 ALTURA = 720
+
+# Cor cinza da barra lateral e do fundo da logo.
+COR_MENU = "#343A40"
 
 
 class Home(tb.Toplevel):
@@ -27,28 +33,64 @@ class Home(tb.Toplevel):
 
         self.protocol("WM_DELETE_WINDOW", master.destroy)
 
-        menu = tb.Frame(self, bootstyle="dark", width=235)
+        # Menu lateral.
+        menu = tk.Frame(
+            self,
+            bg=COR_MENU,
+            width=235
+        )
         menu.pack(side=LEFT, fill=Y)
         menu.pack_propagate(False)
 
-        # Espaço reservado para a logo do menu.
-        logo = tb.Frame(menu, height=110, bootstyle="dark")
-        logo.pack(fill=X, padx=15, pady=18)
+        # Espaço da logo.
+        logo = tk.Frame(
+            menu,
+            height=130,
+            bg=COR_MENU,
+            bd=0
+        )
+        logo.pack(fill=X, padx=15, pady=10)
         logo.pack_propagate(False)
 
+        # Carrega a logo.
+        pasta = os.path.dirname(__file__)
+
+        caminho_logo = os.path.join(
+            pasta, "imagens", "logo.png"
+        )
+
+        imagem_logo = Image.open(caminho_logo).convert("RGBA")
+        imagem_logo = imagem_logo.resize(
+            (130, 90),
+            Image.Resampling.LANCZOS
+        )
+
+        self.logo_img = ImageTk.PhotoImage(imagem_logo)
+
+        tk.Label(
+            logo,
+            image=self.logo_img,
+            bg=COR_MENU,
+            bd=0,
+            highlightthickness=0
+        ).pack(expand=True)
+
+        # Título do menu.
         tb.Label(
             menu,
             text="ESTACIONAMENTO",
-            font=(FONTE, 15, "bold"),
+            font=(FONTE, 12, "bold"),
             bootstyle="inverse-dark"
         ).pack(pady=(0, 18))
 
+        # Botões do menu.
         self.botao(menu, "Início", self.mostrar_inicio)
         self.botao(menu, "Registrar cliente", self.mostrar_clientes)
         self.botao(menu, "Registrar veículo / entrada", self.mostrar_veiculos)
         self.botao(menu, "Registrar saída", self.mostrar_saidas)
         self.botao(menu, "Mapa de Vagas", self.mostrar_vagas)
 
+        # Usuário conectado.
         tb.Label(
             menu,
             text=f"Usuário: {usuario}",
@@ -56,6 +98,7 @@ class Home(tb.Toplevel):
             font=(FONTE, 10)
         ).pack(side=BOTTOM, pady=10)
 
+        # Botão sair.
         tb.Button(
             menu,
             text="Sair",
@@ -63,6 +106,7 @@ class Home(tb.Toplevel):
             command=self.sair
         ).pack(side=BOTTOM, fill=X, padx=12, pady=12)
 
+        # Área principal.
         self.conteudo = tb.Frame(self)
         self.conteudo.pack(side=LEFT, fill=BOTH, expand=True)
 
@@ -83,18 +127,12 @@ class Home(tb.Toplevel):
     def mostrar_inicio(self):
         self.limpar()
 
-        # Caminho das imagens.
         pasta = os.path.dirname(__file__)
 
         caminho_fundo = os.path.join(
             pasta, "imagens", "fundo.png"
         )
 
-        caminho_logo = os.path.join(
-            pasta, "imagens", "logo.png"
-        )
-
-        # Imagem de fundo.
         imagem_fundo = Image.open(caminho_fundo)
         imagem_fundo = imagem_fundo.resize((965, 720))
 
@@ -113,23 +151,6 @@ class Home(tb.Toplevel):
         )
 
         fundo.lower()
-
-        # Logo no canto superior direito.
-        imagem_logo = Image.open(caminho_logo)
-        imagem_logo = imagem_logo.resize((130, 90))
-
-        self.logo_img = ImageTk.PhotoImage(imagem_logo)
-
-        logo = tb.Label(
-            self.conteudo,
-            image=self.logo_img
-        )
-
-        logo.place(
-            relx=0.98,
-            rely=0.03,
-            anchor="ne"
-        )
 
         # Texto de boas-vindas.
         tb.Label(
